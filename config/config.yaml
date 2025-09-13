@@ -1,0 +1,181 @@
+# PewPewPew Toolkit Configuration
+
+# General settings
+general:
+  debug_mode: false
+  log_level: INFO
+  log_file: logs/pewpewpew.log
+  max_threads: 10
+  timeout: 30
+  user_agent: "PewPewPew Security Toolkit v2.0"
+  temp_directory: /tmp/pewpewpew
+  save_results: true
+  results_directory: results
+  auto_update: true
+
+# Network scanning settings
+network:
+  default_ports: "1-1024"
+  scan_timeout: 5
+  ping_count: 3
+  stealth_mode: false
+  service_detection: true
+  os_detection: true
+  rate_limit: 100  # packets per second
+  interface: auto
+  resolve_hostnames: true
+  exclude_ips: ["127.0.0.1"]
+  scan_methods:
+    - tcp_connect
+    - tcp_syn
+    - udp
+  evasion_techniques:
+    enabled: false
+    fragment_packets: false
+    use_decoys: false
+    source_port: random
+
+# Web security settings
+web:
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  timeout: 10
+  max_depth: 3
+  max_urls_per_domain: 100
+  follow_redirects: true
+  respect_robots_txt: true
+  cookies_file: ""
+  headers:
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+    Accept-Language: "en-US,en;q=0.5"
+  proxy:
+    enabled: false
+    http: ""
+    https: ""
+    socks: ""
+  authentication:
+    enabled: false
+    method: basic  # basic, digest, ntlm, oauth
+    username: ""
+    password: ""
+  scan_types:
+    xss: true
+    sqli: true
+    csrf: true
+    open_redirect: true
+    file_inclusion: true
+    command_injection: true
+
+# Exploitation settings
+exploitation:
+  payload_directory: payloads
+  custom_exploits_directory: custom_exploits
+  metasploit_integration:
+    enabled: false
+    path: ""
+    auto_exploit: false
+  shellcode_encoding: true
+  obfuscation_level: medium  # none, low, medium, high
+  evasion_techniques:
+    process_injection: false
+    sandbox_detection: false
+    anti_vm: false
+
+# Cryptography settings
+crypto:
+  default_encryption: AES-256-GCM
+  key_derivation: PBKDF2
+  hash_algorithm: SHA-256
+  password_cracking:
+    method: dictionary  # dictionary, bruteforce, hybrid
+    min_length: 8
+    max_length: 16
+    charset: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+"
+    gpu_acceleration: true
+
+# Forensics settings
+forensics:
+  image_format: raw
+  carving_enabled: true
+  carve_file_types:
+    - jpg
+    - png
+    - pdf
+    - doc
+    - docx
+    - xls
+    - xlsx
+    - zip
+  timeline_analysis: true
+  memory_analysis: true
+  registry_analysis: true
+  browser_artifacts: true
+  anti_forensics:
+    secure_delete_passes: 3
+    timestamp_preservation: true
+
+# Social engineering settings
+social:
+  templates_directory: templates/social
+  phishing:
+    landing_page_directory: templates/phishing
+    email_templates_directory: templates/email
+  tracking:
+    enabled: true
+    pixel_image: true
+    geolocation: false
+    browser_fingerprinting: true
+
+# AI settings
+ai:
+  models_directory: models
+  malware_detection:
+    model: "malware_classifier_v2.pkl"
+    threshold: 0.85
+    features:
+      - entropy
+      - imports
+      - strings
+      - opcodes
+  network_analysis:
+    model: "network_anomaly_detector.pkl"
+    training_data: "data/network_baseline.csv"
+    anomaly_threshold: 0.75
+  vulnerability_prediction:
+    enabled: true
+    model: "vuln_predictor.pkl"
+    confidence_threshold: 0.8
+
+# GUI settings
+gui:
+  theme: dark
+  accent_color: "#1e88e5"
+  font_family: "Segoe UI"
+  font_size: 10
+  window_size: "1200x800"
+  opacity: 1.0
+  animations: true
+  save_layout: true
+  toolbar_position: top
+  show_tooltips: true
+  auto_save: true
+  auto_save_interval: 300  # seconds
+  recent_files_count: 10
+  max_log_entries: 1000
+
+# API settings
+api:
+  enabled: false
+  host: "127.0.0.1"
+  port: 8080
+  ssl:
+    enabled: false
+    cert_file: ""
+    key_file: ""
+  authentication:
+    enabled: true
+    method: jwt
+    secret_key: ""
+    token_expiry: 3600  # seconds
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 60
